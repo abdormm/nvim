@@ -15,6 +15,69 @@ return {
             -- call it again after fzf-lua has registered its function
             vim.ui.select(...)
         end
+
+        local autocmd = vim.api.nvim_create_autocmd
+        local augroup = vim.api.nvim_create_augroup
+        local set = vim.keymap.set
+
+        ---@param ev vim.api.keyset.create_autocmd.callback_args
+        local function on_lsp_attach(ev)
+            local opts = { buf = ev.buf }
+            set("n", "gd", function() require("fzf-lua").lsp_definitions() end, opts)
+            set("n", "gr", function() require("fzf-lua").lsp_references() end, opts)
+            set("n", "gI", function() require("fzf-lua").lsp_implementations() end, opts)
+            set({ "n", "x" }, "<M-CR>", function() vim.lsp.buf.code_action() end, opts)
+            set("n", "<F2>", function() vim.lsp.buf.rename() end, opts)
+        end
+
+        autocmd("LspAttach", {
+            group = augroup("config.lsp.attach", { clear = true }),
+            callback = on_lsp_attach,
+        })
+
+        set("n", "<Leader><Leader>", function()
+            require("fzf-lua").files()
+        end)
+        set("n", "<Leader>sn", function()
+            require("fzf-lua").files { cwd = vim.env.nvimconfig }
+        end)
+        set("n", "<Leader>st", function()
+            require("fzf-lua").builtin()
+        end)
+        set("n", "<Leader>sr", function()
+            require("fzf-lua").resume()
+        end)
+        set("n", "<Leader>sg", function()
+            require("fzf-lua").live_grep()
+        end)
+        set("n", "<Leader>sk", function()
+            require("fzf-lua").keymaps()
+        end)
+        set("n", "<Leader>sh", function()
+            require("fzf-lua").help_tags()
+        end)
+        set("n", "<Leader>sH", function()
+            require("fzf-lua").highlights()
+        end)
+        set("n", "<Leader>sb", function()
+            require("fzf-lua").buffers()
+        end)
+        set("n", "<Leader>sl", function()
+            require("fzf-lua").blines()
+        end)
+        set("n", "<Leader>sD", function()
+            require("fzf-lua").diagnostics_document()
+        end)
+        set("n", "<Leader>sd", function()
+            require("fzf-lua").diagnostics_workspace()
+        end)
+        set("n", "<Leader>s.", function()
+            require("fzf-lua").oldfiles()
+        end)
+        set("n", "<C-CR>", function()
+            require("fzf-lua").spell_suggest()
+        end)
+
     end,
     config = function()
         local function neotree_reveal(filename)

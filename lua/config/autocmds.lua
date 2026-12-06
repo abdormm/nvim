@@ -34,22 +34,6 @@ autocmd("LspProgress", {
     end,
 })
 
----@param ev vim.api.keyset.create_autocmd.callback_args
-local function on_lsp_attach(ev)
-    local set = vim.keymap.set
-    local opts = { buf = ev.buf }
-    set("n", "gd", function() require("util.picker").lsp_definitions() end, opts)
-    set("n", "gr", function() require("util.picker").lsp_references() end, opts)
-    set("n", "gI", function() require("util.picker").lsp_implementations() end, opts)
-    set({ "n", "x" }, "<M-CR>", function() vim.lsp.buf.code_action() end, opts)
-    set("n", "<F2>", function() vim.lsp.buf.rename() end, opts)
-end
-
-autocmd("LspAttach", {
-    group = augroup("config.lsp.attach", { clear = true }),
-    callback = on_lsp_attach,
-})
-
 local enable_treesitter = {
     bash = true,
     sh = true,
