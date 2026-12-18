@@ -6,12 +6,13 @@ local lightblack = "#192339"
 local lighterblack = "#28395c"
 local purple = "#c4b5fd"
 local blue = "#93c5fd"
+local cyan = "#b0e0e6"
 local green = "#bbf7d0"
 local yellow = "#f2deba"
 local orange = "#fbc19d"
 local pink = "#ffc1c1"
 local red = "#ff8e8e"
-local grey = '#6b7280'
+local grey = "#6b7280"
 
 ---@type table<string, vim.api.keyset.highlight>
 local t = vim.defaulttable(function(_) return {} end)
@@ -47,6 +48,7 @@ t.CurSearch = {
     bold = true,
 }
 t.LineNr.fg = lighterblack
+t.EndOfBuffer.fg = lighterblack
 t.StatusLine.bg = lightblack
 t.WinBar = {
     fg = red,
@@ -56,10 +58,43 @@ t.WinBarNc.fg = lighterblack
 t.WinSeparator.fg = t.StatusLine.bg
 t.PmenuThumb.bg = lighterblack
 t.Pmenu.bg = lightblack
-
 t.PmenuSel = {
     bg = red,
     fg = t.Pmenu.bg,
+}
+
+t.ModeMsg.fg = red
+t.MoreMsg.fg = red
+
+t.OkMsg.fg = green
+t.WarningMsg.fg = orange
+t.ErrorMsg.fg = red
+
+t.DiagnosticOk.fg = green
+t.DiagnosticHint.fg = cyan
+t.DiagnosticInfo.fg = blue
+t.DiagnosticWarn.fg = orange
+t.DiagnosticError.fg = red
+
+t.Added.fg = green
+t.Changed.fg = blue
+t.Removed.fg = red
+
+t.DiffAdd = {
+    fg = black,
+    bg = green,
+}
+t.DiffChange = {
+    fg = black,
+    bg = blue,
+}
+t.DiffDelete = {
+    fg = black,
+    bg = red,
+}
+t.DiffText = {
+    fg = black,
+    bg = orange,
 }
 
 -- syntax
@@ -88,7 +123,7 @@ t["@constructor.lua"].fg = white
 t.BlinkCmpDocBorder.link = "FloatBorder"
 t.BlinkCmpLabelMatch = {
     fg = blue,
-    bold = true
+    bold = true,
 }
 
 t.BlinkCmpKindMethod.fg = t.Function.fg
@@ -118,13 +153,13 @@ t.BlinkCmpKindTypeParameter.fg = t.Type.fg
 t.BlinkCmpKindModule.fg = t.Type.fg
 t.BlinkCmpKindStruct.fg = t.Type.fg
 
-t.BlinkCmpKindColor.fg =  white
+t.BlinkCmpKindColor.fg = white
 t.BlinkCmpKindFolder.fg = yellow
 t.BlinkCmpKindFile.fg = green
 t.BlinkCmpKindSnippet.fg = green
 t.BlinkCmpKindReference.fg = pink
 
--- pugins: ibl
+-- plugins: ibl
 t.IblIndent.fg = lightblack
 t.IblScope.fg = lighterblack
 
@@ -138,3 +173,13 @@ t.FzfLuaBorder.link = "FloatBorder"
 for group, opts in pairs(t) do
     vim.api.nvim_set_hl(0, group, opts)
 end
+
+--- terminal
+vim.g.terminal_color_0 = black
+vim.g.terminal_color_1 = red
+vim.g.terminal_color_2 = green
+vim.g.terminal_color_3 = yellow
+vim.g.terminal_color_4 = blue
+vim.g.terminal_color_5 = purple
+vim.g.terminal_color_6 = cyan
+vim.g.terminal_color_7 = white
