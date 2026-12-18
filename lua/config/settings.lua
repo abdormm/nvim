@@ -9,7 +9,7 @@ if g.neovide then
     g.neovide_hide_mouse_when_typing = true
 end
 
-g.initial_theme = "mfd-flir-fusion"
+g.initial_theme = "tundra"
 g.mapleader = " "
 g.maplocalleader = " "
 
@@ -36,7 +36,9 @@ o.laststatus = 3
 o.showtabline = 0
 
 o.winbar = "%= %f%( %r%m%) "
-o.statusline = " %<%f %h%m%r %= %l,%c%V | %P | %n "
+
+o.statusline = " %<%f:%#Keyword#%l%*:%#Keyword#%c%V%* %h%m%r %= %P | %n "
+o.guicursor = "n-v-c-sm:block-Cursor,i-ci-ve:ver25-Cursor,r-cr-o:hor20-Cursor,t:block-blinkon500-blinkoff500-TermCursor"
 
 o.list = true
 o.listchars = "trail:-,nbsp:+,tab:<->"
