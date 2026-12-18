@@ -97,6 +97,13 @@ t.DiffText = {
     bg = orange,
 }
 
+-- statusline
+t.User1 = {
+    fg = black,
+    bg = red,
+    bold = true,
+}
+
 -- syntax
 t.Keyword.fg = red
 t.Statement.fg = red

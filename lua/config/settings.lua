@@ -36,8 +36,7 @@ o.laststatus = 3
 o.showtabline = 0
 
 o.winbar = "%= %f%( %r%m%) "
-
-o.statusline = " %<%f:%#Keyword#%l%*:%#Keyword#%c%V%* %h%m%r %= %P | %n "
+o.statusline = require("util.ui").statusline_builder("%f", true)
 o.guicursor = "n-v-c-sm:block-Cursor,i-ci-ve:ver25-Cursor,r-cr-o:hor20-Cursor,t:block-blinkon500-blinkoff500-TermCursor"
 
 o.list = true
