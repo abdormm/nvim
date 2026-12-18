@@ -1,18 +1,6 @@
 local autocmd = vim.api.nvim_create_autocmd
 local augroup = vim.api.nvim_create_augroup
 
-autocmd("ColorScheme", {
-    group = augroup("config.colorscheme", { clear = true }),
-    callback = function()
-        local hl = vim.api.nvim_set_hl
-        hl(0, "FloatBorder", { link = "Normal" })
-        hl(0, "FloatTitle", { link = "Normal" })
-        hl(0, "NormalFloat", { link = "Normal" })
-        hl(0, "WinBar", { update = true, bg = "bg" })
-        hl(0, "WinBarNC", { update = true, bg = "bg" })
-    end,
-})
-
 autocmd("LspProgress", {
     group = augroup("config.lsp.progress", { clear = true }),
     callback = function(ev)
