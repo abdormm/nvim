@@ -35,6 +35,7 @@ local enable_treesitter = {
     python = true,
     typescript = true,
     xml = true,
+    sql = true,
 }
 
 autocmd("FileType", {
