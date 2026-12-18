@@ -161,7 +161,7 @@ t.BlinkCmpKindModule.fg = t.Type.fg
 t.BlinkCmpKindStruct.fg = t.Type.fg
 
 t.BlinkCmpKindColor.fg = white
-t.BlinkCmpKindFolder.fg = yellow
+t.BlinkCmpKindFolder.fg = orange
 t.BlinkCmpKindFile.fg = green
 t.BlinkCmpKindSnippet.fg = green
 t.BlinkCmpKindReference.fg = pink
@@ -176,6 +176,13 @@ t.FzfLuaTitle = {
     bold = true,
 }
 t.FzfLuaBorder.link = "FloatBorder"
+
+-- plugins: neotree
+t.NeoTreeDirectoryIcon.fg = orange
+t.NeoTreeDirectoryName.fg = orange
+t.NeoTreeGitAdded.link = "Added"
+t.NeoTreeGitModified.link = "Changed"
+t.NeoTreeGitDeleted.link = "Removed"
 
 for group, opts in pairs(t) do
     vim.api.nvim_set_hl(0, group, opts)
