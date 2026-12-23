@@ -4,9 +4,10 @@ local white = "#f3f4f6"
 local black = "#111827"
 local lightblack = "#192339"
 local lighterblack = "#28395c"
+local lightestblack = "#2d4067"
 local purple = "#c4b5fd"
 local blue = "#93c5fd"
-local cyan = "#b0e0e6"
+local cyan = "#8db3bc"
 local green = "#bbf7d0"
 local yellow = "#f2deba"
 local orange = "#fbc19d"
@@ -22,7 +23,7 @@ t.Normal = {
     fg = white,
     bg = black,
 }
-t.Visual.bg = lightblack
+t.Visual.bg = lightestblack
 t.CursorLine.bg = lightblack
 t.Cursor = {
     bg = red,
@@ -125,6 +126,30 @@ t.Operator.fg = pink
 t["@lsp.type.modifier.java"].fg = red
 t["@variable.member.sql"].fg = blue
 t["@constructor.lua"].fg = white
+t["@markup.heading.1.markdown"] = {
+    fg = red,
+    bold = true,
+}
+t["@markup.heading.2.markdown"] = {
+    fg = orange,
+    bold = true,
+}
+t["@markup.heading.3.markdown"] = {
+    fg = yellow,
+    bold = true,
+}
+t["@markup.heading.4.markdown"] = {
+    fg = green,
+    bold = true,
+}
+t["@markup.heading.5.markdown"] = {
+    fg = blue,
+    bold = true,
+}
+t["@markup.heading.6.markdown"] = {
+    fg = purple,
+    bold = true,
+}
 
 -- plugins: blink.cmp
 t.BlinkCmpDocBorder.link = "FloatBorder"
@@ -195,5 +220,5 @@ vim.g.terminal_color_2 = green
 vim.g.terminal_color_3 = yellow
 vim.g.terminal_color_4 = blue
 vim.g.terminal_color_5 = purple
-vim.g.terminal_color_6 = cyan
+vim.g.terminal_color_6 = grey -- should be cyan
 vim.g.terminal_color_7 = white
