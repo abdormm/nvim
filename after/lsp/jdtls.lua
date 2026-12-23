@@ -34,6 +34,10 @@ return {
         java = {
             project = {
                 sourcePaths = { "src" },
+                referencedLibraries = {
+                    ".jdtls-libs/**/*.jars",
+                    ".jdtls-libs/**/*.class",
+                },
             },
             format = {
                 enabled = true,
