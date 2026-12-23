@@ -12,7 +12,8 @@ M.statusline_builder = function(filename, showflags, context)
     local parts = {
         context and context ~= "" and ("%%1* %s "):format(context) or "",
         "%#Keyword#\u{e0b0}%* %<",
-        showflags and ("%s%%( %%#Keyword#%%h%%m%%r%%*%%) "):format(filename) or filename,
+        showflags and ("%s%%( %%#Keyword#%%h%%m%%r%%*%%)"):format(filename) or filename,
+        " ",
         leftside_sep,
         " %l ",
         leftside_sep,
